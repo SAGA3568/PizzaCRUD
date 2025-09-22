@@ -1,0 +1,77 @@
+const prompt = require('prompt-sync')();
+
+let pedidos = [];
+
+function criarPedido() {
+    let nome = prompt('Digite o nome do cliente: ');
+    let sabor = prompt('Digite o sabor da pizza: ');
+    let tamanho = prompt('Digite o tamanho da pizza (P/M/G): ');
+    let pedido = {
+        id: pedidos.length + 1,
+        nome: nome,
+        sabor: sabor,
+        tamanho: tamanho
+    };
+    pedidos.push(pedido);
+    console.log('Pedido criado com sucesso!');
+}
+
+function listarPedidos() {
+    console.log('Lista de Pedidos:');
+    pedidos.forEach(pedido => {
+        console.log(`ID: ${pedido.id} - Nome: ${pedido.nome} - Sabor: ${pedido.sabor} - Tamanho: ${pedido.tamanho}`);
+    });
+}
+
+function atualizarPedido() {
+    let id = parseInt(prompt('Digite o ID do pedido que deseja atualizar: '));
+    let pedido = pedidos.find(p => p.id === id);
+    if (pedido) {
+        pedido.nome = prompt('Digite o novo nome do cliente: ');
+        pedido.sabor = prompt('Digite o novo sabor da pizza: ');
+        pedido.tamanho = prompt('Digite o novo tamanho da pizza (P/M/G): ');
+        console.log('Pedido atualizado com sucesso!');
+    } else {
+        console.log('Pedido não encontrado!');
+    }
+}
+
+function deletarPedido() {
+    let id = parseInt(prompt('Digite o ID do pedido que deseja deletar: '));
+    let index = pedidos.findIndex(p => p.id === id);
+    if (index !== -1) {
+        pedidos.splice(index, 1);
+        console.log('Pedido deletado com sucesso!');
+    } else {
+        console.log('Pedido não encontrado!');
+    }
+}
+
+while (true) {
+    console.log('Pizzaria');
+    console.log('1. Criar Pedido');
+    console.log('2. Listar Pedidos');
+    console.log('3. Atualizar Pedido');
+    console.log('4. Deletar Pedido');
+    console.log('5. Sair');
+    let opcao = prompt('Digite a opção desejada: ');
+    switch (opcao) {
+        case '1':
+            criarPedido();
+            break;
+        case '2':
+            listarPedidos();
+            break;
+        case '3':
+            atualizarPedido();
+            break;
+        case '4':
+            deletarPedido();
+            break;
+        case '5':
+            console.log('Saindo...');
+            return;
+        default:
+            console.log('Opção inválida!');
+    }
+}
